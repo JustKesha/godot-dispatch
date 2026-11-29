@@ -21,8 +21,6 @@ signal listen_finished(text: String)
 @export_subgroup("History", "input_history")
 @export var input_history_limit: int = 100
 @export var input_history_ignore_consecutive_duplicates: bool = true
-@export var input_history_action_next: StringName = &"ui_down"
-@export var input_history_action_previous: StringName = &"ui_up"
 @export_subgroup("Submit", "input_submit")
 @export var input_submit_allow_empty: bool
 @export var input_submit_clear: bool = true
@@ -67,6 +65,11 @@ signal listen_finished(text: String)
 	set(value):
 		color_background = value
 		_set_background_color(color_background)
+@export_group("Actions", "action")
+@export_subgroup("Input History", "action_history")
+@export var action_history_next: StringName = &"ui_down"
+@export var action_history_previous: StringName = &"ui_up"
+@export var action_history_step: int = 1
 
 @onready var listen_timer: Timer = %ListenTimer
 @onready var background: ColorRect = %Background
@@ -123,12 +126,12 @@ func _on_input_text_submitted(new_text: String):
 
 
 func _on_input_gui_input(event: InputEvent):
-	if event.is_action_pressed(input_history_action_next, true):
-		set_input(input_history_step(1))
+	if event.is_action_pressed(action_history_next, true):
+		set_input(input_history_step(action_history_step))
 		input.caret_column = input.text.length()
 		input.accept_event()
-	elif event.is_action_pressed(input_history_action_previous, true):
-		set_input(input_history_step(-1))
+	elif event.is_action_pressed(action_history_previous, true):
+		set_input(input_history_step(-action_history_step))
 		input.caret_column = input.text.length()
 		input.accept_event()
 
