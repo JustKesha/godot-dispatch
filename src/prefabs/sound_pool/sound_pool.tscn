@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://wnlp7nvwam4c"]
+
+[ext_resource type="Script" uid="uid://ca1wt5acdiyec" path="res://prefabs/sound_pool/sound_pool.gd" id="1_y2m72"]
+
+[node name="SoundPool" type="Node3D" unique_id=1290764221]
+script = ExtResource("1_y2m72")
+
+[node name="SoundPlayers" type="Node3D" parent="." unique_id=1849951310]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=230997725]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=2141294965]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=2009001594]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=1789575345]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D5" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=596498536]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D6" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=718377755]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D7" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=1448164128]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D8" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=2059523049]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D9" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=554235100]
+bus = &"Sounds"
+
+[node name="AudioStreamPlayer3D10" type="AudioStreamPlayer3D" parent="SoundPlayers" unique_id=1087962522]
+bus = &"Sounds"
+
+[node name="MusicPlayers" type="Node3D" parent="." unique_id=297372289]
+
+[node name="AudioStreamPlayer3D11" type="AudioStreamPlayer3D" parent="MusicPlayers" unique_id=1841961365]
+bus = &"Music"
