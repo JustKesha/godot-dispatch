@@ -3,10 +3,6 @@ extends ShellCommand
 
 
 func _on_execute(shell: Shell, args: Array[Variant] = [], io: Terminal = null) -> bool:
-	if len(args) != 2:
-		if io: io.error("Usage: alias <COMMAND> <NAME>.")
-		return false
-	
 	var command_name := str(args[0])
 	var alias := str(args[1])
 	
