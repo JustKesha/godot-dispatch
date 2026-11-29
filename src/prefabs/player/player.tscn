@@ -22,6 +22,20 @@ material = SubResource("StandardMaterial3D_wv1mm")
 [node name="Player" type="CharacterBody3D" unique_id=259305785]
 script = ExtResource("1_sxsrd")
 
+[node name="Controller" type="Node" parent="." unique_id=2038850107 node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+script = ExtResource("2_wv1mm")
+body = NodePath("..")
+acceleration = 20.0
+friction = 10.0
+deceleration = 4.0
+action_jump = "jump"
+action_sprint = "sprint"
+action_move_forward = "forward"
+action_move_backward = "backward"
+action_move_left = "left"
+action_move_right = "right"
+
 [node name="Camera" type="Camera3D" parent="." unique_id=1093383425 node_paths=PackedStringArray("pivot")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
@@ -39,9 +53,3 @@ shape = SubResource("CapsuleShape3D_ogq8d")
 
 [node name="Mesh" type="MeshInstance3D" parent="Collider" unique_id=2093075390]
 mesh = SubResource("CapsuleMesh_ogq8d")
-
-[node name="Controller" type="Node" parent="." unique_id=2038850107 node_paths=PackedStringArray("body")]
-unique_name_in_owner = true
-script = ExtResource("2_wv1mm")
-body = NodePath("..")
-
