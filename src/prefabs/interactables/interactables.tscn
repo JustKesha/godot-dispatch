@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://buecjxnvsosw3"]
+
+[ext_resource type="Script" uid="uid://bsjgn8dytj40o" path="res://prefabs/interactables/interactables.gd" id="1_vjoj1"]
+
+[node name="Interactables" type="Node3D" unique_id=1971968929]
+script = ExtResource("1_vjoj1")
