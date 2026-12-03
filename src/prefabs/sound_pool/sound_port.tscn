@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://wnlp7nvwam4c"]
+
+[ext_resource type="Script" uid="uid://ca1wt5acdiyec" path="res://prefabs/sound_pool/sound_port.gd" id="1_p1o8x"]
+
+[node name="SoundPort" type="Node3D" unique_id=1290764221]
+script = ExtResource("1_p1o8x")
