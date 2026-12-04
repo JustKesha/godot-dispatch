@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqv2uswlnbysh" path="res://prefabs/player/player.gd" id="1_sxsrd"]
 [ext_resource type="Script" uid="uid://d3mhsqmrk2450" path="res://prefabs/player/player_camera.gd" id="2_rdx4y"]
 [ext_resource type="Script" uid="uid://4ujwekeh5pf3" path="res://prefabs/player/player_movement.gd" id="2_wv1mm"]
+[ext_resource type="PackedScene" uid="uid://pf71tem0ukkd" path="res://prefabs/player/player_interactor.tscn" id="4_binfn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_binfn"]
 albedo_color = Color(1, 0, 0, 1)
@@ -41,6 +42,12 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 script = ExtResource("2_rdx4y")
 pivot = NodePath("..")
+
+[node name="Interactor" parent="Camera" unique_id=19226740 instance=ExtResource("4_binfn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0006632805, 0)
+target_position = Vector3(0, 0, -1)
+debug_shape_custom_color = Color(0.98039216, 0, 0.30588236, 1)
+action_interact = "interract"
 
 [node name="Mesh" type="MeshInstance3D" parent="Camera" unique_id=565777528]
 transform = Transform3D(-4.3711385e-08, -4.3711392e-08, -1, -1, -4.371139e-08, 4.371139e-08, -4.3711392e-08, 1, -4.371139e-08, 0, 0, -0.3)
