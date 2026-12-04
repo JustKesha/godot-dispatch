@@ -5,8 +5,10 @@ extends ShellCommand
 func _on_execute(shell: Shell, args: Array[Variant] = [], io: Terminal = null) -> bool:
 	var alias := str(args[0])
 	
-	if not shell.remove_alias(alias):
-		if io: io.error("Could not remove name %s." % alias)
+	var result := shell.remove_alias(alias)
+	
+	if result != Shell.NameResult.OK:
+		if io: io.error(Shell.describe_name_result(result, alias))
 		return false
 	
 	if io: io.success("Removed name %s." % alias)

@@ -5,6 +5,17 @@ extends Node
 
 signal command_executed(command: ShellCommand)
 
+# Outcome of adding, removing or renaming a command name.
+enum NameResult {
+	OK, # The name was changed.
+	EMPTY, # The given name is empty or blank.
+	NOT_FOUND, # No command is registered under that name.
+	TAKEN, # The name belongs to a different command.
+	ALREADY, # The name already belongs to the same command.
+	UNCHANGED, # The new name is the same as the old one.
+	LAST_NAME, # The name is the only name of its command.
+}
+
 @export var simulation: Simulation2D
 @export var terminal: Terminal
 @export var commands: Dictionary[String, ShellCommand]
@@ -52,58 +63,124 @@ func get_commands() -> Dictionary[ShellCommand, Array]:
 	return grouped_commands
 
 
-func rename_command(old_name: String, new_name: String) -> bool:
+func get_command_names(command: ShellCommand) -> Array[String]:
+	var names: Array[String]
+	
+	if not command:
+		return names
+	
+	for command_name in commands:
+		if commands[command_name] == command:
+			names.append(command_name)
+	
+	return names
+
+
+func rename_command(old_name: String, new_name: String) -> NameResult:
+	old_name = old_name.strip_edges()
+	new_name = new_name.strip_edges()
+	
+	if old_name.is_empty() or new_name.is_empty():
+		return NameResult.EMPTY
+	
+	if old_name == new_name:
+		return NameResult.UNCHANGED
+	
 	var command := get_command(old_name)
 	
-	if not command or old_name == new_name:
-		return false
+	if not command:
+		return NameResult.NOT_FOUND
 	
 	var existing := get_command(new_name)
 	
-	if existing and existing != command:
-		return false
+	if existing == command:
+		return NameResult.ALREADY
+	
+	if existing:
+		return NameResult.TAKEN
 	
 	commands.erase(old_name)
 	commands[new_name] = command
 	
-	return true
+	return NameResult.OK
 
 
-func add_alias(command_name: String, alias: String) -> bool:
+func add_alias(command_name: String, alias: String) -> NameResult:
+	command_name = command_name.strip_edges()
+	alias = alias.strip_edges()
+	
+	if command_name.is_empty() or alias.is_empty():
+		return NameResult.EMPTY
+	
 	var command := get_command(command_name)
 	
-	if not command or get_command(alias):
-		return false
+	if not command:
+		return NameResult.NOT_FOUND
+	
+	var existing := get_command(alias)
+	
+	if existing == command:
+		return NameResult.ALREADY
+	
+	if existing:
+		return NameResult.TAKEN
 	
 	commands[alias] = command
 	
-	return true
+	return NameResult.OK
 
 
-func remove_alias(alias: String) -> bool:
+func remove_alias(alias: String) -> NameResult:
+	alias = alias.strip_edges()
+	
+	if alias.is_empty():
+		return NameResult.EMPTY
+	
 	var command := get_command(alias)
 	
 	if not command:
-		return false
+		return NameResult.NOT_FOUND
 	
-	var names := get_commands().get(command, []) as Array
-	
-	if len(names) <= 1:
-		return false
+	if len(get_command_names(command)) <= 1:
+		return NameResult.LAST_NAME
 	
 	commands.erase(alias)
 	
-	return true
+	return NameResult.OK
+
+
+static func describe_name_result(result: NameResult, name: String) -> String:
+	match result:
+		NameResult.EMPTY:
+			return "Name cannot be empty."
+		NameResult.NOT_FOUND:
+			return "No such name: %s." % name
+		NameResult.TAKEN:
+			return "Name %s is already taken." % name
+		NameResult.ALREADY:
+			return "Name %s already belongs to this command." % name
+		NameResult.UNCHANGED:
+			return "The new name must differ from the current one."
+		NameResult.LAST_NAME:
+			return "Cannot remove the last name of a command."
+	
+	return ""
 
 
 func execute(command_name: String, args: Array[Variant] = [], io: Terminal = null) -> bool:
-	var command := get_command(command_name)
-	
-	if not command:
-		return false
+	command_name = command_name.strip_edges()
 	
 	if not io:
 		io = terminal
+	
+	if command_name.is_empty():
+		return false
+	
+	var command := get_command(command_name)
+	
+	if not command:
+		if io: io.error("No such command: %s." % command_name)
+		return false
 	
 	@warning_ignore("redundant_await")
 	var output := await command.execute(self, args, io)
@@ -118,7 +195,15 @@ func parse_and_execute(input: String, io: Terminal = null, delimiter: String = "
 	
 	input_sections.assign(input.split(delimiter))
 	
-	return await execute(input_sections.get(0), input_sections.slice(1), io)
+	if input_sections.is_empty():
+		return false
+	
+	var command_name := str(input_sections[0]).strip_edges()
+	
+	if command_name.is_empty():
+		return false
+	
+	return await execute(command_name, input_sections.slice(1), io)
 
 
 func sleep(sleep_time: float):
