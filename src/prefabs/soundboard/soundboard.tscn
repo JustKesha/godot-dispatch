@@ -4,3 +4,4 @@
 
 [node name="Soundboard" type="Node3D" unique_id=1290764221]
 script = ExtResource("1_f3528")
+sound_pool_growth_size = 1000.0
