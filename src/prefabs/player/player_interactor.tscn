@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://pf71tem0ukkd"]
+
+[ext_resource type="Script" uid="uid://2oo6rysjgtn7" path="res://prefabs/player/player_interactor.gd" id="1_04a2c"]
+
+[node name="PlayerInteractor3D" type="RayCast3D" unique_id=19226740]
+script = ExtResource("1_04a2c")
