@@ -14,6 +14,10 @@ config/name="Dispatch"
 run/main_scene="uid://befd5gp2c3uvs"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[audio]
+
+buses/default_bus_layout="uid://qd0iti72irca"
+
 [file_customization]
 
 folder_colors={
