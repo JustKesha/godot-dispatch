@@ -9,6 +9,8 @@ signal new_error_message(raw: String)
 signal new_warning_message(raw: String)
 signal new_success_message(raw: String)
 signal new_message(raw: String)
+signal listen_started()
+signal listen_finished(text: String)
 
 @export_group("Input", "input")
 @export var input_text: String:
@@ -19,8 +21,6 @@ signal new_message(raw: String)
 @export_subgroup("History", "input_history")
 @export var input_history_limit: int = 100
 @export var input_history_ignore_consecutive_duplicates: bool = true
-@export var input_history_action_next: StringName = &"ui_down"
-@export var input_history_action_previous: StringName = &"ui_up"
 @export_subgroup("Submit", "input_submit")
 @export var input_submit_allow_empty: bool
 @export var input_submit_clear: bool = true
@@ -65,13 +65,20 @@ signal new_message(raw: String)
 	set(value):
 		color_background = value
 		_set_background_color(color_background)
+@export_group("Actions", "action")
+@export_subgroup("Input History", "action_history")
+@export var action_history_next: StringName = &"ui_down"
+@export var action_history_previous: StringName = &"ui_up"
+@export var action_history_step: int = 1
 
+@onready var listen_timer: Timer = %ListenTimer
 @onready var background: ColorRect = %Background
 @onready var output: RichTextLabel = %Output
 @onready var input: LineEdit = %Input
 
-var _input_history: Array[String] = []
-var _history_current_index: int = 0
+var input_history: Array[String]
+var input_history_index: int
+var is_listening: bool
 
 
 func _ready():
@@ -84,22 +91,22 @@ func _ready():
 
 
 func _add_input_to_history(new_text: String):
-	if _input_history.is_empty() or \
-			(not input_history_ignore_consecutive_duplicates or _input_history.back() != new_text):
+	if input_history.is_empty() or \
+			(not input_history_ignore_consecutive_duplicates or input_history.back() != new_text):
 		
-		_input_history.append(new_text)
+		input_history.append(new_text)
 		
-		while _input_history.size() > input_history_limit and input_history_limit >= 0:
-			_input_history.remove_at(0)
+		while input_history.size() > input_history_limit and input_history_limit >= 0:
+			input_history.remove_at(0)
 	
-	_history_current_index = _input_history.size()
+	input_history_index = input_history.size()
 
 
-func _input_history_step(step: int = 1) -> String:
-	_history_current_index = clampi(_history_current_index + step, 0, _input_history.size())
-	if _history_current_index >= _input_history.size():
+func input_history_step(step: int = 1) -> String:
+	input_history_index = clampi(input_history_index + step, 0, input_history.size())
+	if input_history_index >= input_history.size():
 		return ""
-	return _input_history[_history_current_index]
+	return input_history[input_history_index]
 
 
 func _on_input_text_submitted(new_text: String):
@@ -111,19 +118,26 @@ func _on_input_text_submitted(new_text: String):
 		set_input("")
 	if input_submit_log:
 		write(input_submit_log_format % new_text)
+	if is_listening:
+		listen_timer.stop()
+		listen_finished.emit(new_text)
 	_add_input_to_history(new_text) 
 	input_submitted.emit(new_text)
 
 
 func _on_input_gui_input(event: InputEvent):
-	if event.is_action_pressed(input_history_action_next, true):
-		set_input(_input_history_step(1))
+	if event.is_action_pressed(action_history_next, true):
+		set_input(input_history_step(action_history_step))
 		input.caret_column = input.text.length()
 		input.accept_event()
-	elif event.is_action_pressed(input_history_action_previous, true):
-		set_input(_input_history_step(-1))
+	elif event.is_action_pressed(action_history_previous, true):
+		set_input(input_history_step(-action_history_step))
 		input.caret_column = input.text.length()
 		input.accept_event()
+
+
+func _on_listen_timer_timeout():
+	listen_finished.emit("")
 
 
 func _set_color(color: Color):
@@ -238,11 +252,38 @@ func clear():
 
 
 func submit(message: Variant = ""):
-	if message == "":
+	message = str(message)
+	if not message:
 		message = input.text
 	_on_input_text_submitted(message)
 
 
-func listen() -> String:
-	var text: String = await input_submitted
+func listen(prompt: String = "", timeout: float = 0,
+		color: Color = color_text, end: String = "\n") -> String:
+	while is_listening:
+		await listen_finished
+	
+	is_listening = true
+	listen_started.emit()
+	
+	if prompt:
+		write(prompt, color, end)
+	if timeout > 0:
+		listen_timer.start(timeout)
+	
+	var text: String = await listen_finished
+	
+	is_listening = false
+	listen_finished.emit(text)
+	
 	return text
+
+
+func confirm(prompt: String = "", timeout: float = 0, require: Array[String] = ["yes", "y"],
+		lower: bool = true, color: Color = color_text, end: String = "\n") -> bool:
+	var text: String = await listen(prompt, timeout, color, end)
+	
+	if lower:
+		text = text.to_lower()
+	
+	return text in require
