@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://wnlp7nvwam4c"]
+
+[ext_resource type="Script" uid="uid://ca1wt5acdiyec" path="res://prefabs/soundboard/soundboard.gd" id="1_f3528"]
+
+[node name="Soundboard" type="Node3D" unique_id=1290764221]
+script = ExtResource("1_f3528")

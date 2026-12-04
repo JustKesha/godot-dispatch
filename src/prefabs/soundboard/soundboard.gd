@@ -1,4 +1,4 @@
-class_name SoundPort
+class_name Soundboard
 extends Node3D
 
 
@@ -14,15 +14,11 @@ var array_sound_players: Array[AudioStreamPlayer3D]
 var array_music_players: Array[AudioStreamPlayer3D]
 
 
-func play(sound, sound_position) -> bool:
-	if sound_pool_autoincresing:
-		for el in array_sound_players:
+func play_on_free_player(sound, sound_position) -> bool:
+	for el in array_sound_players:
 			if not el.playing:
 				_play(el, sound, sound_position)
 				return true
-	else:
-		_play(array_sound_players.pick_random(), sound, sound_position)
-		return true
 	return false
 
 
@@ -39,9 +35,12 @@ func _on_sound_emitted(sound: AudioStreamWAV, pos: Vector3):
 	if not array_sound_players:
 		return
 		
-	while not play(sound, pos):
-		_increase_players_pool_size()
-		play(sound, pos)
+	while not play_on_free_player(sound, pos):
+		if sound_pool_autoincresing:
+			_increase_players_pool_size()
+		else:
+			_play(array_sound_players.pick_random(), sound, pos)
+			break
 
 
 func _increase_players_pool_size():
