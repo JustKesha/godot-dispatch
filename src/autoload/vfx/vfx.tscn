@@ -1,0 +1,18 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://autoload/vfx/vfx.gd" id="1_vfx"]
+[ext_resource type="PackedScene" path="res://common/vfx/effects/device_offline.tscn" id="2_offline"]
+[ext_resource type="PackedScene" path="res://common/vfx/effects/device_online.tscn" id="3_online"]
+[ext_resource type="PackedScene" path="res://common/vfx/effects/impact_concrete.tscn" id="4_concrete"]
+[ext_resource type="PackedScene" path="res://common/vfx/effects/impact_metal.tscn" id="5_metal"]
+[ext_resource type="PackedScene" path="res://common/vfx/effects/steam_leak.tscn" id="6_steam"]
+
+[node name="VFX" type="Node"]
+script = ExtResource("1_vfx")
+effects = {
+"device_offline": ExtResource("2_offline"),
+"device_online": ExtResource("3_online"),
+"impact_concrete": ExtResource("4_concrete"),
+"impact_metal": ExtResource("5_metal"),
+"steam_leak": ExtResource("6_steam")
+}

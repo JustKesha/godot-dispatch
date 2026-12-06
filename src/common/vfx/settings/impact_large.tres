@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="VFXEffectSettings" format=3]
+
+[ext_resource type="Script" path="res://common/vfx/vfx_effect_settings.gd" id="1_2ijyc"]
+
+[resource]
+script = ExtResource("1_2ijyc")
+scale = 1.5

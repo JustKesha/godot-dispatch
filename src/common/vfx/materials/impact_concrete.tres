@@ -1,0 +1,53 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+[sub_resource type="Gradient" id="Gradient_epr3m"]
+offsets = PackedFloat32Array(0, 0.25, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.45, 1, 1, 1, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_usvvd"]
+gradient = SubResource("Gradient_epr3m")
+
+[sub_resource type="Curve" id="Curve_36xcp"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2k0ad"]
+curve = SubResource("Curve_36xcp")
+
+[sub_resource type="Curve" id="Curve_p6daq"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rpcgm"]
+curve = SubResource("Curve_p6daq")
+
+[resource]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 0.05
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.8
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+gravity = Vector3(0, -1.5, 0)
+damping_min = 0.8
+damping_max = 1.5
+damping_curve = SubResource("CurveTexture_2k0ad")
+scale_min = 0.5
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_rpcgm")
+color_ramp = SubResource("GradientTexture1D_usvvd")
+hue_variation_min = -0.02
+hue_variation_max = 0.02
+anim_speed_min = 0.5
+anim_speed_max = 0.75
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.3
+turbulence_noise_scale = 4.0
+turbulence_noise_speed = Vector3(1, 0, 0)
+turbulence_noise_speed_random = 0.1
+turbulence_influence_max = 0.2

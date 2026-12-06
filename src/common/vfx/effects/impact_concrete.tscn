@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://common/vfx/vfx_effect_3d.gd" id="1_effect"]
+[ext_resource type="ParticleProcessMaterial" path="res://common/vfx/materials/impact_concrete.tres" id="2_material"]
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dust"]
+gradient = SubResource("Gradient_dust")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dust"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_dust")
+albedo_color = Color(0.62, 0.57, 0.5, 1)
+billboard_mode = 3
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_dust"]
+material = SubResource("StandardMaterial3D_dust")
+size = Vector2(0.22, 0.22)
+
+[node name="ImpactConcrete" type="Node3D"]
+script = ExtResource("1_effect")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.6
+randomness = 0.5
+local_coords = false
+fixed_fps = 30
+interpolate = true
+visibility_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+process_material = ExtResource("2_material")
+draw_pass_1 = SubResource("QuadMesh_dust")

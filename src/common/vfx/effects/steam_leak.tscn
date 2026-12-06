@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://common/vfx/vfx_effect_3d.gd" id="1_effect"]
+[ext_resource type="ParticleProcessMaterial" path="res://common/vfx/materials/steam_leak.tres" id="2_material"]
+
+[sub_resource type="Gradient" id="Gradient_steam"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_steam"]
+gradient = SubResource("Gradient_steam")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steam"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_steam")
+albedo_color = Color(0.82, 0.84, 0.86, 1)
+billboard_mode = 3
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_steam"]
+material = SubResource("StandardMaterial3D_steam")
+size = Vector2(0.2, 0.2)
+
+[node name="SteamLeak" type="Node3D"]
+script = ExtResource("1_effect")
+
+[node name="Steam" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 1.2
+one_shot = false
+explosiveness = 0.1
+randomness = 0.6
+local_coords = false
+fixed_fps = 30
+interpolate = true
+visibility_aabb = AABB(-1, -1, -1, 2, 3, 2)
+process_material = ExtResource("2_material")
+draw_pass_1 = SubResource("QuadMesh_steam")
